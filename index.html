@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión GELA - Cartera</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-6">
+    <div class="max-w-6xl mx-auto bg-white p-6 rounded-lg shadow">
+        <h1 class="text-2xl font-bold text-gray-800 mb-4">Pagos de Cartera</h1>
+        
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="bg-gray-800 text-white">
+                        <th class="p-3">Cédula</th>
+                        <th class="p-3">Cliente</th>
+                        <th class="p-3">Recibo</th>
+                        <th class="p-3">Fecha</th>
+                        <th class="p-3">Valor</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-datos" class="text-gray-700">
+                    <tr>
+                        <td colspan="5" class="p-3 text-center">Cargando datos...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // PEGA AQUÍ LA URL QUE TE DIO GOOGLE APPS SCRIPT
+        const API_URL = "TU_URL_DE_APPS_SCRIPT_AQUÍ";
+
+        async function cargarDatos() {
+            try {
+                const response = await fetch(API_URL);
+                const datos = await response.json();
+                
+                const tabla = document.getElementById('tabla-datos');
+                tabla.innerHTML = ''; // Limpiar mensaje de carga
+
+                datos.forEach(pago => {
+                    tabla.innerHTML += `
+                        <tr class="border-b hover:bg-gray-50">
+                            <td class="p-3">${pago.cedula || ''}</td>
+                            <td class="p-3 font-semibold">${pago.nombre_cliente || ''}</td>
+                            <td class="p-3">${pago.recibo_no || ''}</td>
+                            <td class="p-3">${pago.fecha ? new Date(pago.fecha).toLocaleDateString() : ''}</td>
+                            <td class="p-3 text-green-600 font-bold">$${pago.valor || '0'}</td>
+                        </tr>
+                    `;
+                });
+            } catch (error) {
+                console.error("Error cargando datos:", error);
+            }
+        }
+
+        cargarDatos();
+    </script>
+</body>
+</html>
